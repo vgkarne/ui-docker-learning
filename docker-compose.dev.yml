@@ -1,0 +1,8 @@
+services:
+  hello-ui:
+    build: .
+    ports:
+      - "3000:5173"
+    environment: 
+      - .env.development
+    command: npm run dev -- --host 0.0.0.0 --mode development
