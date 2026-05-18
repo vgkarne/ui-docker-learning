@@ -1,8 +1,9 @@
 services:
   hello-ui:
-    build: .
+    build:
+      context: ./frontend
     ports:
-      - "3000:5173"
-    environment: 
-      - .env.development
+      - "5173:5173"
+    env_file:
+      - ./frontend/.env.development
     command: npm run dev -- --host 0.0.0.0 --mode development
